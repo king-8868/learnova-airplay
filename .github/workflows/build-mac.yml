@@ -1,0 +1,36 @@
+name: Build macOS App
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'mac/**'
+      - '.github/workflows/build-mac.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build LearnovaAirPlay.app (Universal)
+        run: |
+          chmod +x mac/build.sh
+          ./mac/build.sh
+
+      - name: Upload macOS build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LearnovaAirPlay-macOS
+          path: mac/dist/LearnovaAirPlay-macOS.zip
+
+      - name: Attach LearnovaAirPlay-macOS.zip to Release v1.0.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.0 mac/dist/LearnovaAirPlay-macOS.zip --clobber
