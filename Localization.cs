@@ -44,7 +44,7 @@ namespace TouShangLaiAirPlay
             ["LangTip"] = ("切换语言 (简体中文 / English)", "Switch language (Chinese / English)"),
             ["ConnectedCount"] = ("已连接：{0} / 4", "Connected: {0} / 4"),
             ["FooterBrand"] = ("Powered by Learnova · WNWK", "Powered by Learnova · WNWK"),
-            ["FooterCredit"] = ("基于开源项目二次定制 · 保留原作者署名", "Customized from open-source project · Original attribution retained"),
+            ["FooterCredit"] = ("多设备无线投屏接收端 · 支持最多 4 台 iOS 设备", "Multi-Device Wireless Mirroring · Up to 4 iOS Devices"),
 
             // Slot
             ["WaitingDevice"] = ("等待设备 {0} 连接", "Waiting for Device {0}"),
